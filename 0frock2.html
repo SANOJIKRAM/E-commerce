@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Round Neck Western Dress - BuyCart</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="container">
+  <div class="navbar">
+    <div class="logo">
+      <img src="/E_Commerce/images/shop logo 3.jpg" width="70px" alt="Shop Logo" />
+    </div>
+    <nav>
+      <ul id="MenuItems">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="account.html">Account</a></li>
+      </ul>
+    </nav>
+
+    <!-- Cart Icon with Badge -->
+    <div class="cart-icon-wrapper" style="position: relative;">
+      <a href="cart.html">
+        <img src="https://cdn-icons-png.flaticon.com/512/5626/5626878.png" width="30px" height="30px" alt="Cart Icon" />
+        <span id="cart-count" style="
+          position: absolute;
+          top: -8px;
+          right: -10px;
+          background-color: red;
+          color: white;
+          font-size: 12px;
+          padding: 2px 6px;
+          border-radius: 50%;
+          font-weight: bold;
+        ">0</span>
+      </a>
+    </div>
+
+    <img src="images/menu icon.png" class="menu-icon" onclick="menutoggle()" alt="Menu Icon" />
+  </div>
+</div>
+
+<!-- Product Section -->
+<div class="small-container single-product">
+  <div class="row">
+    <div class="col-2">
+      <img src="images/frock 2-1.jpg" width="100%" id="ProductImg" alt="Product Image" />
+      <div class="small-img-row">
+        <div class="small-img-col">
+          <img src="images/frock 2-1.jpg" width="100%" class="small-img" />
+        </div>
+        <div class="small-img-col">
+          <img src="images/frock 2-2.jpg" width="100%" class="small-img" />
+        </div>
+        <div class="small-img-col">
+          <img src="images/frock 2-3.jpg" width="100%" class="small-img" />
+        </div>
+        <div class="small-img-col">
+          <img src="https://static.vecteezy.com/system/resources/thumbnails/053/444/669/small_2x/premium-quality-golden-medal-quality-badges-stock-illustration-png.png" width="100%" class="small-img" />
+        </div>
+      </div>
+    </div>
+
+    <div class="col-2">
+      <h1 id="product-name">Round Neck Western Dress</h1>
+      <h4 id="product-price">₹649.00</h4>
+      <select id="product-size">
+        <option>Select Size</option>
+        <option>XXL</option>
+        <option>XL</option>
+        <option>Large</option>
+        <option>Medium</option>
+        <option>Small</option>
+      </select>
+      <input type="number" id="product-quantity" value="1" min="1" />
+      <a href="#" id="add-to-cart" class="btn">Add To Cart</a>
+
+      <h3>Product Details <i class="fa fa-indent"></i></h3>
+      <br />
+      <p>
+        The dress is made using quality American polyester fabric and comes with a waist belt that gives a perfect regular fit. It has a Round neck design with flare that leaves a classy impression.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="container">
+      <div class="row">
+          <div class="footer-col-1">
+              <h3>📌Our Main Motto</h3>
+              <ul>
+                  <li>Quality</li>
+                  <li>Comfort</li>
+                  <li>Stylish</li>
+                  <li>Affordable</li>
+                </ul>
+            
+          </div>
+          <div class="footer-col-2">
+              <img src="/E_Commerce/images/shop logo 3.jpg" height="50">
+              <p>Our Purpose is to Sustainably Make The Pleasure and Benifits of Fashion Accessible to the Many. S‑MART is a modern online shopping platform offering a wide range of products including fashion, electronics, and home essentials. It combines ease of use, secure payments, and fast delivery to provide a smooth and reliable e-commerce experience. Designed for today’s shoppers, S‑MART focuses on convenience, affordability, and customer satisfaction.</p>
+          </div>
+        
+      </div>
+      <hr>
+      <p class="copyright">Copyrights © - All rights reserved.</p>
+  </div>
+</div>
+
+<!-- JS: Toggle Menu -->
+<script>
+  var MenuItems = document.getElementById("MenuItems");
+  MenuItems.style.maxHeight = "0px";
+
+  function menutoggle() {
+    MenuItems.style.maxHeight = MenuItems.style.maxHeight === "0px" ? "200px" : "0px";
+  }
+</script>
+
+<!-- JS: Image Switch -->
+<script>
+  var ProductImg = document.getElementById("ProductImg");
+  var SmallImgs = document.getElementsByClassName("small-img");
+  for (let i = 0; i < SmallImgs.length; i++) {
+    SmallImgs[i].onclick = function () {
+      ProductImg.src = SmallImgs[i].src;
+    };
+  }
+</script>
+
+<!-- JS: Add to Cart -->
+<script>
+  document.getElementById("add-to-cart").addEventListener("click", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("product-name").innerText.trim();
+    const price = parseFloat(document.getElementById("product-price").innerText.replace(/[₹,]/g, ""));
+    const size = document.getElementById("product-size").value;
+    let quantity = parseInt(document.getElementById("product-quantity").value);
+    const image = ProductImg.src;
+
+    if (size === "Select Size") {
+      alert("Please select a size.");
+      return;
+    }
+
+    if (isNaN(quantity) || quantity < 1) quantity = 1;
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const existingIndex = cart.findIndex(item => item.name === name && item.size === size);
+    
+    if (existingIndex > -1) {
+      cart[existingIndex].quantity += quantity;
+    } else {
+      cart.push({ name, price, size, quantity, image });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount(); // Update count immediately
+    window.location.href = "cart.html";
+  });
+</script>
+
+<!-- JS: Update Cart Count in Badge -->
+<script>
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById("cart-count").textContent = totalQty;
+  }
+
+  // Initial update on page load
+  updateCartCount();
+</script>
+
+</body>
+</html>

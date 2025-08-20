@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me - Sanoj Ikram H</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #ff7e5f, #feb47b);
+      color: #2c3e50;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background: #2d2d2d;
+      padding: 15px 0;
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 50px;
+    }
+
+    .logo img {
+      width: 60px;
+     
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #ff7e5f;
+      color: white;
+    }
+
+    /* About Section */
+    .about-container {
+      background: white;
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-container h1 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      color: #ff7e5f;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      color: #ff7e5f;
+      border-left: 5px solid #8e44ad;
+      padding-left: 10px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    strong {
+      color: #2e86de;
+    }
+
+    footer {
+      background: #2d2d2d;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+      }
+
+      .navbar-container {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+      }
+
+      .about-container {
+        padding: 25px;
+        margin: 20px;
+      }
+
+      .about-container h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="navbar-container">
+      <div class="logo">
+        <a href="index.html">
+          <img src="/E_Commerce/images/shop logo 3.jpg" alt="S-MARD Logo">
+        </a>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="account.html">Account</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- About Me Section -->
+  <div class="about-container">
+    <h1>About</h1>
+
+    <h2>🛍️ Introduction</h2>
+    <p>S‑MART is a modern online shopping platform offering a wide range of products including fashion, electronics, and home essentials. It combines ease of use, secure payments, and fast delivery to provide a smooth and reliable e-commerce experience. Designed for today’s shoppers, S‑MART focuses on convenience, affordability, and customer satisfaction.
+
+</p>
+
+    <h2>📦 Product Categories</h2>
+    <p>From stylish fashion and cutting-edge electronics to everyday home essentials and daily necessities, S‑MART offers a wide range of products designed to meet your lifestyle needs. Whether you're shopping for the latest trends or stocking up on basics, everything you need is just a click away — all delivered with ease, speed, and reliability.
+
+</p>
+
+    <h2>🚚 Fast Delivery</h2>
+    <p>With our quick and reliable delivery network, S‑MART ensures that every order reaches your doorstep safely and on time. No matter where you are, we prioritize speed, accuracy, and customer satisfaction—because timely delivery isn’t just a promise, it’s part of our commitment to your convenience.</p>
+
+    <h2>🤝 Customer Support</h2>
+    <p>Our dedicated support team is available 24/7 to assist you at every step, ensuring a smooth, stress-free, and satisfying shopping experience. Whether you have a question, need help with an order, or want product guidance, we’re always just a message away.
+
+</p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+   Copyrights © - All rights reserved.
+  </footer>
+
+</body>
+</html>

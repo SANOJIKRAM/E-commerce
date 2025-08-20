@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkered Shirt - BuyCart</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"/>
+  <style>
+    /* Inline style for cart count badge */
+    #cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: red;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 50%;
+      display: none;
+    }
+    .cart-link {
+      position: relative;
+      display: inline-block;
+      margin-left: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="container">
+  <div class="navbar">
+    <div class="logo">
+      <img src="/E_Commerce/images/shop logo 3.jpg" width="70px" alt="Shop Logo"/>
+    </div>
+    <nav>
+      <ul id="MenuItems">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="account.html">Account</a></li>
+      </ul>
+    </nav>
+    <!-- Cart icon with badge -->
+    <a href="cart.html" class="cart-link" title="Go to Cart">
+      <img src="https://cdn-icons-png.flaticon.com/512/5626/5626878.png" width="30px" height="30px" alt="Cart Icon" />
+      <span id="cart-count">0</span>
+    </a>
+    <img src="images/menu icon.png" class="menu-icon" onclick="menutoggle()" alt="Menu Icon"/>
+  </div>
+</div>
+
+<!-- Product Details -->
+<div class="small-container single-product">
+  <div class="row">
+    <div class="col-2">
+      <img src="/E_Commerce/images/shirt 1 - 1.jpg" width="100%" id="ProductImg" alt="Checkered Shirt"/>
+      <div class="small-img-row">
+        <div class="small-img-col"><img src="/E_Commerce/images/shirt 1 - 1.jpg" width="100%" class="small-img" alt="Image 1"/></div>
+        <div class="small-img-col"><img src="/E_Commerce/images/shirt 1-2.jpg" width="100%" class="small-img" alt="Image 2"/></div>
+        <div class="small-img-col"><img src="/E_Commerce/images/shirt 1 - 3.jpg" width="100%" class="small-img" alt="Image 3"/></div>
+        <div class="small-img-col"><img src="https://static.vecteezy.com/system/resources/thumbnails/053/444/669/small_2x/premium-quality-golden-medal-quality-badges-stock-illustration-png.png" width="100%" class="small-img" alt="Badge"/></div>
+      </div>
+    </div>
+
+    <div class="col-2">
+      <h1>Checkered Full Sleeves Shirt</h1>
+      <h4>₹850.00</h4>
+      <select id="sizeSelect">
+        <option>Select Size</option>
+        <option>XXL</option>
+        <option>XL</option>
+        <option>Large</option>
+        <option>Medium</option>
+        <option>Small</option>
+      </select>
+      <input type="number" value="1" id="quantity" min="1"/>
+      <a href="#" class="btn" id="addToCartBtn">Add To Cart</a>
+
+      <h3>Product Details <i class="fa fa-indent"></i></h3>
+      <p>This lightweight, breathable premium 100% cotton fabric is designed to enhance comfort without compromising style. The shirt moves seamlessly with the body for all-day ease.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="container">
+      <div class="row">
+          <div class="footer-col-1">
+              <h3>📌Our Main Motto</h3>
+              <ul>
+                  <li>Quality</li>
+                  <li>Comfort</li>
+                  <li>Stylish</li>
+                  <li>Affordable</li>
+                </ul>
+            
+          </div>
+          <div class="footer-col-2">
+              <img src="/E_Commerce/images/shop logo 3.jpg" height="50">
+              <p>Our Purpose is to Sustainably Make The Pleasure and Benifits of Fashion Accessible to the Many. S‑MART is a modern online shopping platform offering a wide range of products including fashion, electronics, and home essentials. It combines ease of use, secure payments, and fast delivery to provide a smooth and reliable e-commerce experience. Designed for today’s shoppers, S‑MART focuses on convenience, affordability, and customer satisfaction.</p>
+          </div>
+        
+      </div>
+      <hr>
+      <p class="copyright">Copyrights © - All rights reserved.</p>
+  </div>
+</div>
+
+<!-- Menu Toggle Script -->
+<script>
+  var MenuItems = document.getElementById("MenuItems");
+  MenuItems.style.maxHeight = "0px";
+
+  function menutoggle() {
+    MenuItems.style.maxHeight = MenuItems.style.maxHeight === "0px" ? "200px" : "0px";
+  }
+</script>
+
+<!-- Product Image Gallery Script -->
+<script>
+  var ProductImg = document.getElementById("ProductImg");
+  var SmallImgs = document.getElementsByClassName("small-img");
+
+  for (let i = 0; i < SmallImgs.length; i++) {
+    SmallImgs[i].onclick = function () {
+      ProductImg.src = SmallImgs[i].src;
+    };
+  }
+</script>
+
+<!-- Prevent quantity less than 1 -->
+<script>
+  document.getElementById("quantity").addEventListener("input", function () {
+    if (this.value < 1) {
+      this.value = 1;
+    }
+  });
+</script>
+
+<!-- Add to Cart Function -->
+<script>
+  document.getElementById("addToCartBtn").addEventListener("click", function (e) {
+    e.preventDefault();
+
+    const quantity = parseInt(document.getElementById("quantity").value);
+    const size = document.getElementById("sizeSelect").value;
+
+    if (size === "Select Size") {
+      alert("Please select a size.");
+      return;
+    }
+
+    const product = {
+      name: "Checkered Full Sleeves Shirt",
+      price: 850,
+      image: "/E_Commerce/images/shirt 1 - 1.jpg",
+      quantity: isNaN(quantity) || quantity < 1 ? 1 : quantity,
+      size: size
+    };
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const existingIndex = cart.findIndex(p => p.name === product.name && p.size === product.size);
+
+    if (existingIndex !== -1) {
+      cart[existingIndex].quantity += product.quantity;
+    } else {
+      cart.push(product);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    window.location.href = "cart.html";
+  });
+
+  // Function to update cart count badge
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const countSpan = document.getElementById("cart-count");
+
+    // Sum all quantities in cart
+    const totalItems = cart.reduce((sum, product) => sum + product.quantity, 0);
+
+    if (totalItems > 0) {
+      countSpan.style.display = "inline-block";
+      countSpan.textContent = totalItems;
+    } else {
+      countSpan.style.display = "none";
+    }
+  }
+
+  // Update cart count on page load
+  window.onload = updateCartCount;
+</script>
+
+</body>
+</html>

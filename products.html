@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>All Products - BuyCart</title>
+        <link rel="stylesheet" href="style.css" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+        />
+    </head>
+    <body>
+        <div class="container">
+            <div class="navbar yos">
+                <div class="logo">
+                    <img src="/E_Commerce/images/shop logo 3.jpg" width="70px" />
+                </div>
+                <nav>
+                    <ul id="MenuItems">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="account.html">Account</a></li>
+                    </ul>
+                </nav>
+                <!-- Updated Cart Icon with Badge -->
+                <div
+                    class="cart-icon"
+                    style="
+                        position: relative;
+                        display: inline-block;
+                        cursor: pointer;
+                        margin-right: 10px;
+                    "
+                >
+                  
+                    <span
+                        id="cart-count"
+                        style="
+                            position: absolute;
+                            top: -8px;
+                            right: -8px;
+                            background: red;
+                            color: white;
+                            font-size: 12px;
+                            font-weight: bold;
+                            padding: 2px 6px;
+                            border-radius: 50%;
+                            min-width: 20px;
+                            text-align: center;
+                            display: none;
+                        "
+                    >
+                        0
+                    </span>
+                </div>
+                <img
+                    src="images/menu icon.png"
+                    class="menu-icon"
+                    onclick="menutoggle()"
+                />
+            </div>
+        </div>
+
+        <div class="small-container yos">
+            <div class="row row-2">
+                <h2>All products</h2>
+               
+            </div>
+
+            <div class="row">
+                <div class="col-4">
+                    <a href="0shirt1.html"><img src="images/shirt 1 - 1.jpg" /></a>
+                    <a href="0shirt1.html"><h4>Checkered Full Sleeves Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p>₹850.00</p>
+                </div>
+                <div class="col-4">
+                    <a href="0frock1.html"><img src="images/frock 1-1.jpg" /></a>
+                    <a href="0frock1.html"><h4>Checkered Full Sleeves Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>₹520.00</p>
+                </div>
+                <div class="col-4">
+                    <a href="0girlfrock1.html"><img src="images/girl frock 1-1.jpg" /></a>
+                    <a href="0girlfrock1.html"><h4>Checkered Full Sleeves Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>₹940.00</p>
+                </div>
+                <div class="col-4">
+                    <a href="0pant1.html"><img src="images/pant 1-1.jpg" /></a>
+                    <a href="0pant1.html"><h4>Checkered Full Sleeves Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p>₹1,999.00</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-4">
+                    <a href="0airpod1.html"
+                        ><img src="images/headset 1-1.jpg" height="328px"
+                    /></a>
+                    <a href="0airpod1.html"><h4>Checkered Full Sleeves Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>₹1,599.00</p>
+                </div>
+                <div class="col-4">
+                    <a href="0iphone1.html"
+                        ><img src="images/i phone 1-1.jpg" height="329px"
+                    /></a>
+                    <a href="0iphone1.html"><h4>Checkered Full Sleeves Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>₹61,499.00</p>
+                </div>
+                <div class="col-4">
+                    <a href="0laptop1.html"
+                        ><img src="images/laptop 1-1.jpg" height="330px"
+                    /></a>
+                    <a href="0laptop1.html"><h4>Checkered Full Sleeves Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p>₹72,818.00</p>
+                </div>
+                <div class="col-4">
+                    <a href="0watch1.html"><img src="images/watch 1-1.jpg" height="332" /></a>
+                    <a href="0watch1.html"><h4>Checkered Full Sleeves Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>₹1,600.00</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-4">
+                    <a href="0shoe1.html"><img src="/E_Commerce/images/shoe 2-1.jpg" height="330" /></a>
+                    <a href="0shoe1.html"><h4>Checkered Full Sleeves Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>₹3,639.00</p>
+                </div>
+                <div class="col-4">
+                    <a href="0facewash1.html"><img src="images/facewash 1-1.jpg" height="332" /></a>
+                    <a href="0facewash1.html"><h4>Checkered Full Sleeves Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p>₹343.00</p>
+                </div>
+                <div class="col-4">
+                    <a href="0tshirt1.html"><img src="images/tshirt 1-1.jpg" height="333" /></a>
+                    <a href="0tshirt1.html"><h4>Checkered Full Sleeves Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>₹579.00</p>
+                </div>
+                <div class="col-4">
+                    <a href="0frock2.html"><img src="images/frock 2-1.jpg" height="334" /></a>
+                    <a href="0frock2.html"><h4>Checkered Full Sleeves Shirt</h4></a>
+                    <div class="rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <p>₹649.00</p>
+                </div>
+            </div>
+
+            <!-----footer----->
+            <div class="footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="footer-col-1">
+                            <h3>📌Our Main Motto</h3>
+                            <ul>
+                                <li>Quality</li>
+                                <li>Comfort</li>
+                                <li>Stylish</li>
+                                <li>Affordable</li>
+                              </ul>
+                          
+                        </div>
+                        <div class="footer-col-2">
+                            <img src="/E_Commerce/images/shop logo 3.jpg" height="50">
+                            <p>Our Purpose is to Sustainably Make The Pleasure and Benifits of Fashion Accessible to the Many. S‑MART is a modern online shopping platform offering a wide range of products including fashion, electronics, and home essentials. It combines ease of use, secure payments, and fast delivery to provide a smooth and reliable e-commerce experience. Designed for today’s shoppers, S‑MART focuses on convenience, affordability, and customer satisfaction.</p>
+                        </div>
+                      
+                    </div>
+                    <hr>
+                    <p class="copyright">Copyrights © - All rights reserved.</p>
+                </div>
+            </div>
+            <!-----js for toggle menu----->
+            <script>
+                var MenuItems = document.getElementById("MenuItems");
+
+                MenuItems.style.maxHeight = "0px";
+
+                function menutoggle() {
+                    if (MenuItems.style.maxHeight == "0px") {
+                        MenuItems.style.maxHeight = "200px";
+                    } else {
+                        MenuItems.style.maxHeight = "0px";
+                    }
+                }
+
+                // CART QUANTITY BADGE SCRIPT
+                // Example cart quantity variable (replace with your cart logic)
+               // Replace this with your actual cart quantity
+
+                const cartCountElement = document.getElementById("cart-count");
+
+                function updateCartCount(quantity) {
+                    if (quantity > 0) {
+                        cartCountElement.style.display = "inline-block";
+                        cartCountElement.textContent = quantity;
+                    } else {
+                        cartCountElement.style.display = "none";
+                    }
+                }
+
+                // Initialize with current cart quantity
+                updateCartCount(cartQuantity);
+
+                // Example: Later update the cart count like this:
+                // updateCartCount(newQuantity);
+            </script>
+        </div>
+    </body>
+</html>

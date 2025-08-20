@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shopping Cart - BuyCart</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <img src="/E_Commerce/images/shop logo 3.jpg" width="70px" alt="Shop Logo" />
+            </div>
+            <nav>
+                <ul id="MenuItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                </ul>
+            </nav>
+            <img src="images/menu icon.png" class="menu-icon" onclick="menutoggle()" alt="Menu Icon" />
+        </div>
+    </div>
+
+    <div class="small-container cart-page">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody id="cart-table-body"></tbody>
+        </table>
+
+        <div class="total-price" id="total-price-container"></div>
+
+        <!-- Proceed to Checkout Button -->
+        <div style="margin-top: 20px; text-align: right;">
+            <a href="checkout.html" class="btn">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <!------footer------->
+
+    <div class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col-1">
+                    <h3>📌Our Main Motto</h3>
+                    <ul>
+                        <li>Quality</li>
+                        <li>Comfort</li>
+                        <li>Stylish</li>
+                        <li>Affordable</li>
+                      </ul>
+                  
+                </div>
+                <div class="footer-col-2">
+                    <img src="/E_Commerce/images/shop logo 3.jpg" height="50">
+                    <p>Our Purpose is to Sustainably Make The Pleasure and Benifits of Fashion Accessible to the Many. S‑MART is a modern online shopping platform offering a wide range of products including fashion, electronics, and home essentials. It combines ease of use, secure payments, and fast delivery to provide a smooth and reliable e-commerce experience. Designed for today’s shoppers, S‑MART focuses on convenience, affordability, and customer satisfaction.</p>
+                </div>
+              
+            </div>
+            <hr>
+            <p class="copyright">Copyrights © - All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        var MenuItems = document.getElementById("MenuItems");
+        MenuItems.style.maxHeight = "0px";
+        function menutoggle() {
+            MenuItems.style.maxHeight = MenuItems.style.maxHeight == "0px" ? "200px" : "0px";
+        }
+
+        const cartTableBody = document.getElementById("cart-table-body");
+        const totalPriceContainer = document.getElementById("total-price-container");
+        const DELIVERY_CHARGE = 40;
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        function formatPrice(price) {
+            return "₹" + price.toFixed(2);
+        }
+
+        function renderCart() {
+            cartTableBody.innerHTML = "";
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                const productSubtotal = item.price * item.quantity;
+                subtotal += productSubtotal;
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>
+                        <div class="cart-info">
+                            <img src="${item.image}" alt="${item.name}" />
+                            <div>
+                                <p>${item.name}</p>
+                                <small>Price: ${formatPrice(item.price)}</small><br>
+                                <a href="#" class="remove-link" data-index="${index}">Remove</a>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <input type="number" min="1" value="${item.quantity}" class="qty-input" data-index="${index}" />
+                    </td>
+                    <td>${formatPrice(productSubtotal)}</td>
+                `;
+                cartTableBody.appendChild(row);
+            });
+
+            const deliveryCharge = cart.length > 0 ? DELIVERY_CHARGE : 0;
+            const total = subtotal + deliveryCharge;
+
+            totalPriceContainer.innerHTML = `
+                <table>
+                    <tr><td>Subtotal</td><td>${formatPrice(subtotal)}</td></tr>
+                    <tr><td>Delivery Charge</td><td>${formatPrice(deliveryCharge)}</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>${formatPrice(total)}</strong></td></tr>
+                </table>
+            `;
+
+            attachEventListeners();
+        }
+
+        function onQuantityChange(event) {
+            const index = event.target.dataset.index;
+            let newQty = parseInt(event.target.value);
+            if (newQty < 1 || isNaN(newQty)) newQty = 1;
+            cart[index].quantity = newQty;
+            localStorage.setItem("cart", JSON.stringify(cart));
+            renderCart();
+        }
+
+        function onRemoveClick(event) {
+            event.preventDefault();
+            const index = event.target.dataset.index;
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            renderCart();
+        }
+
+        function attachEventListeners() {
+            document.querySelectorAll(".qty-input").forEach(input => input.addEventListener("change", onQuantityChange));
+            document.querySelectorAll(".remove-link").forEach(link => link.addEventListener("click", onRemoveClick));
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>

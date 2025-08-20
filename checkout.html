@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout - BuyCart</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f7f9fc;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 480px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #2c3e50;
+      letter-spacing: 1px;
+    }
+    #order-summary {
+      background: #f0f4f8;
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 30px;
+      border: 1px solid #dce3e8;
+    }
+    #order-summary h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      color: #34495e;
+      font-weight: 600;
+      border-bottom: 1px solid #dce3e8;
+      padding-bottom: 8px;
+    }
+    #order-summary p {
+      margin: 6px 0;
+      font-size: 16px;
+      color: #555;
+    }
+    #order-summary strong {
+      display: block;
+      margin-top: 15px;
+      font-size: 18px;
+      color: #e67e22;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #dce3e8;
+      margin: 20px 0;
+    }
+    form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    form input[type="text"],
+    form textarea,
+    form select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.8px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      font-family: inherit;
+      transition: border-color 0.3s ease;
+      resize: vertical;
+      margin-bottom: 20px;
+    }
+    form input[type="text"]:focus,
+    form textarea:focus,
+    form select:focus {
+      border-color: #e67e22;
+      outline: none;
+      box-shadow: 0 0 8px rgba(230,126,34,0.3);
+    }
+    form textarea {
+      min-height: 80px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      background-color: #e67e22;
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 14px 0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+    .btn:hover {
+      background-color: #cf711a;
+    }
+    #checkout-form.hidden {
+      display: none;
+    }
+    #order-summary p.empty-message {
+      font-style: italic;
+      text-align: center;
+      color: #999;
+      font-size: 17px;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Checkout</h2>
+    <div id="order-summary"></div>
+
+    <form id="checkout-form">
+      <label for="name">Name</label>
+      <input id="name" type="text" name="name" required />
+
+      <label for="address">Address</label>
+      <textarea id="address" name="address" required></textarea>
+
+      <label for="payment">Payment Method</label>
+      <select id="payment" name="payment" required>
+        <option value="" disabled selected>Select a payment method</option>
+        <option value="cod">Cash on Delivery</option>
+       
+       
+      </select>
+
+      <button type="submit" class="btn">Place Order</button>
+    </form>
+  </div>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const DELIVERY_CHARGE = 40;
+    const orderSummaryDiv = document.getElementById("order-summary");
+    const checkoutForm = document.getElementById("checkout-form");
+
+    if (cart.length === 0) {
+      orderSummaryDiv.innerHTML = `<p class="empty-message">Your cart is empty.</p>`;
+      checkoutForm.classList.add('hidden');
+    } else {
+      let subtotal = 0;
+      let totalItems = 0;
+      cart.forEach(item => {
+        subtotal += item.price * item.quantity;
+        totalItems += item.quantity;
+      });
+      const total = subtotal + DELIVERY_CHARGE;
+
+      orderSummaryDiv.innerHTML = `
+        <h3>Order Summary</h3>
+        <p><strong>Items:</strong> ${totalItems}</p>
+        <p><strong>Subtotal:</strong> ₹${subtotal.toFixed(2)}</p>
+        <p><strong>Delivery:</strong> ₹${DELIVERY_CHARGE.toFixed(2)}</p>
+        <strong>Total: ₹${total.toFixed(2)}</strong>
+        <hr/>
+      `;
+    }
+
+    checkoutForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const address = document.getElementById("address").value;
+      const payment = document.getElementById("payment").value;
+
+      const orderNumber = Math.floor(100000 + Math.random() * 900000);
+      const deliveryDate = new Date();
+      deliveryDate.setDate(deliveryDate.getDate() + 5);
+      const formattedDelivery = deliveryDate.toDateString();
+
+      localStorage.setItem("orderNumber", orderNumber);
+      localStorage.setItem("customerName", name);
+      localStorage.setItem("shippingAddress", address);
+      localStorage.setItem("estimatedDelivery", formattedDelivery);
+
+      localStorage.removeItem("cart");
+
+      alert("Order placed successfully! Thank you for shopping with us.");
+      window.location.href = "order-confirmation.html";
+    });
+  </script>
+</body>
+</html>
